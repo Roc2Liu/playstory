@@ -1,0 +1,214 @@
+/* 全局重置与逻辑属性适配 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    block-size: 100dvh; /* 固定视口高度，完全占满 */
+    inline-size: 100%;
+    color: #f1f5f9;
+    font-family: 'Noto Serif SC', serif;
+    /* 安全区域适配 */
+    padding-inline: max(0.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
+    padding-block: max(0.5rem, env(safe-area-inset-top), env(safe-area-inset-bottom));
+    overflow: hidden; /* 完全禁止页面滚动，消除侧边滚动条 */
+    margin: 0;
+}
+
+/* 逻辑属性适配容器 */
+.container {
+    max-inline-size: min(90dvmin, 800px); /* 移动端最大宽度为视口最小边的90% */
+    margin-inline: auto;
+}
+
+/* 按钮触控区域适配移动端 */
+button {
+    min-block-size: 44px; /* 移动端最小点击高度符合规范 */
+    padding-inline: 1rem;
+    padding-block: 0.6rem;
+    border-radius: 0.6rem;
+    font-size: clamp(0.95rem, 2dvmin, 1.05rem);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+/* 文本适配 */
+.story-text {
+    font-size: clamp(0.95rem, 3dvmin, 1.2rem);
+    line-height: 1.7;
+}
+
+/* 输入框适配 */
+textarea, select {
+    inline-size: 100%;
+    min-block-size: 44px;
+    padding-inline: 1rem;
+    padding-block: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: clamp(1rem, 2.5dvmin, 1rem);
+    background-color: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(51, 65, 85, 1);
+    color: #f1f5f9;
+    resize: vertical;
+}
+
+/* 移动端适配布局 */
+@media (max-width: 640px) {
+    body {
+        padding-inline: 0.5rem;
+        padding-block: 0.5rem;
+    }
+}
+
+/* Loading动画：魔法阵风格，适配异世界主题 */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(4px);
+}
+
+.magic-circle {
+    inline-size: 60px;
+    block-size: 60px;
+    border: 3px solid transparent;
+    border-top-color: #f59e0b;
+    border-right-color: #f59e0b;
+    border-radius: 50%;
+    animation: spin 1.5s linear infinite;
+    position: relative;
+}
+
+.magic-circle::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 2px solid transparent;
+    border-bottom-color: #fbbf24;
+    border-left-color: #fbbf24;
+    border-radius: 50%;
+    animation: spinReverse 1s linear infinite;
+}
+
+.loading-text {
+    margin-top: 1.5rem;
+    color: #fcd34d;
+    font-size: 1.125rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.loading-text::after {
+    content: '...';
+    animation: dots 1.5s steps(4, end) infinite;
+    inline-size: 1.5rem;
+    text-align: left;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes spinReverse {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+
+@keyframes dots {
+    0%, 100% { content: ''; }
+    25% { content: '.'; }
+    50% { content: '..'; }
+    75% { content: '...'; }
+}
+
+/* 底部内联加载效果，不破坏沉浸感 */
+.loading-text-inline .dots {
+    display: inline-block;
+    animation: dots 1.5s steps(4, end) infinite;
+    inline-size: 1.5rem;
+    text-align: left;
+}
+
+/* 自定义弹窗样式，适配游戏风格 */
+.toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 0;
+    min-width: 300px;
+    max-width: 80vw;
+    z-index: 99999;
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.3);
+    animation: toastIn 0.3s ease forwards;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.toast.hidden {
+    display: none;
+}
+
+.toast-header {
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.toast-icon {
+    font-size: 18px;
+}
+
+.toast-content {
+    padding: 20px 24px;
+    color: #f1f5f9;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.toast-btn {
+    width: 100%;
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+    border: none;
+    color: white;
+    font-weight: bold;
+    padding: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.toast-btn:hover {
+    background: linear-gradient(90deg, #d97706, #b45309);
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>AI互动小说</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="p-4 md:p-8">
+    <div id="app" class="container">
+        <!-- 开始界面 -->
+        <div id="start-screen" class="h-[calc(100dvh-2rem)] flex flex-col justify-center items-center text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-amber-200 to-amber-400 bg-clip-text text-transparent">
+                AI 互动小说
+            </h1>
+            <p class="text-lg text-slate-300 mb-6">每一个选择，都将开启独一无二的故事</p>
+            
+            <div class="w-full max-w-md space-y-3">
+                <div>
+                    <label class="block text-amber-200 mb-2 text-left">AI引擎选择</label>
+                    <select id="ai-model" class="w-full bg-slate-800/70 border border-slate-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-amber-400">
+                        <option value="deepseek">DeepSeek</option>
+                        <option value="qwen">通义千问</option>
+                        <option value="doubao">豆包</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-amber-200 mb-2 text-left">故事背景设定</label>
+                    <textarea id="world-setting" rows="3" class="w-full bg-slate-800/70 border border-slate-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="比如：中世纪剑与魔法异世界，人类王国被教廷愚昧，普通人无法理解魔法原理，女巫被当成异端猎杀..."></textarea>
+                </div>
+                <div>
+                    <label class="block text-amber-200 mb-2 text-left">角色设定</label>
+                    <textarea id="character" rows="2" class="w-full bg-slate-800/70 border border-slate-700 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-amber-400" placeholder="比如：加班猝死的当代牛马，穿越成了边境的废材四王子..."></textarea>
+                </div>
+                <button id="start-btn" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105">
+                    开始冒险
+                </button>
+            </div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="hidden flex flex-col" style="block-size: calc(100dvh - 1rem);">
+            <div class="flex justify-between items-center mb-2 shrink-0">
+                <button id="back-btn" class="bg-slate-700/70 hover:bg-slate-600 px-3 py-1.5 rounded-lg transition-all text-sm">
+                    ← 返回主菜单
+                </button>
+                <button id="save-btn" class="bg-amber-600/70 hover:bg-amber-500 px-3 py-1.5 rounded-lg transition-all text-sm">
+                    💾 保存进度
+                </button>
+            </div>
+            
+            <div id="story-container" class="flex-1 overflow-y-auto pt-6 px-2" style="min-height: 0;"></div>
+            
+            <div id="choices-container" class="shrink-0 space-y-1.5 pt-1 border-t border-slate-700/50 mb-2"></div>
+        </div>
+
+        <!-- 存档选择界面 -->
+        <div id="load-screen" class="hidden min-h-[80vh] flex flex-col justify-center items-center">
+            <h2 class="text-3xl font-bold mb-8 text-amber-200">读取存档</h2>
+            <div id="saves-list" class="w-full max-w-md space-y-4 mb-8"></div>
+            <button id="back-to-start" class="bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-lg transition-all">
+                返回开始界面
+            </button>
+        </div>
+    </div>
+
+    <!-- 自定义GM提示弹窗 -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-header">
+            <span class="toast-icon">🎲</span>
+            <span class="toast-title">GM提示</span>
+        </div>
+        <div class="toast-content" id="toast-content"></div>
+        <button class="toast-btn" id="toast-btn">知道了</button>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
